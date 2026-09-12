@@ -35,7 +35,8 @@ If the new name of a key is the name of another standard key, the names of the k
 
 ```lua
 
--- An example renaming map for the G600 that renames the buttons m9-m20 to g1-g12, sorting the thumb pad keys in their own distinct group. 
+-- An example renaming map for the G600 that renames the buttons m9-m20 to g1-g12, 
+-- sorting the thumb pad keys in their own distinct group. 
 -- furthermore, the names of the m4/m8 and m5/m7 keys are switched.
 rename = {
    m4 = "m8", 
