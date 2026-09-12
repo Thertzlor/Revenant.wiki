@@ -12,7 +12,8 @@ k.m3 = { type="setdpi", 2 }
 k.m4 = { type="setdpi", {500,1000,2000}, 2 }
 
 -- Set the DPI of your mouse directly to 3000 DPI.  
--- This will disable previously set DPI tables, so it's advised to either only use direct assignments or only table/index assignments. 
+-- This will disable previously set DPI tables, so it's advised 
+-- to either only use direct assignments or only table/index assignments. 
 k.m5 = { type="setdpi", 3000, direct= true }
 
 ```
@@ -37,7 +38,8 @@ If the second argument is omitted the new table will be indexed at position 1.
 -- Defines a new DPI table for this profile and initializes its third position, setting the mouse to 2000 DPI.
 k.m3 = { type="setdpi", {500, 1000, 2000, 3000} , 3 }
 
--- defines another DPI table. Because no second index parameter was given this table is initialized at its first position (500 DPI).
+-- defines another DPI table. Because no second index parameter 
+-- was given this table is initialized at its first position (500 DPI).
 k.m4 = { type="setdpi", {500, 1000, 1500, 2000} }
 
 ```
