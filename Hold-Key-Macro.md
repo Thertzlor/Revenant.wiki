@@ -64,7 +64,7 @@ k.m4 = { type="holdkey", "a", 300, "", 300, "c" }
 ```
 
 ## Cancelling Held Keys
-You can stop a hold key macro from triggering any action it *would* have triggered on release with a [Control Macro]().  
+You can stop a hold key macro from triggering any action it *would* have triggered on release with a [Control Macro](./Control-Macro).  
 This is useful for when have a hold key macro held down and you change your mind and don't actually want to trigger anything.
 
 
