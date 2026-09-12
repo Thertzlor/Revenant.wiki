@@ -4,7 +4,7 @@
 * [Options Documentation](./Options-Documentation)
 * [Key Output](./Key-Output)
 ## Advanced Guides
-* (Multi) Monitor Configuration
-* Advanced lua Integration
-* Condition Syntax
+* [(Multi) Monitor Configuration](./Monitor-Configuration)
+* [Advanced lua Integration](./Advanced-lua-Integration)
+* [Condition Syntax](./Condition-Syntax)
 ## Macros:
