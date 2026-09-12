@@ -221,7 +221,8 @@ Valid values for the `selector` option are:
 ```lua
 
 -- A target macro with multiple nested child macros to demonstrate deep selection.
-k.m3 = { type="sequence", {type="cycle", "a","b","c", limit=3, finish={type="keytoggle", "k"} }, "d","e", loop=2, name="example_sequence" }
+k.m3 = { type="sequence", {type="cycle", "a","b","c", limit=3, 
+         finish={type="keytoggle", "k"} }, "d","e", loop=2, name="example_sequence" }
 
 -- An instance with a single simple update definition. The macro in the first position of 
 -- the sequence is replaced with the string "c".
