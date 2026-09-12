@@ -157,7 +157,7 @@ The start binding is more useful in complex scenarios. For example you can use a
 
 # Configuration
 The `config` property holds your Profile's configuration. These are settings that globally affect all Macros and generally define the environment, for example which types of devices are available, special designations for certain buttons, monitor resolution etc.  
-For a full list of available options see the [Options Documentation]().
+For a full list of available options see the [Options Documentation](./Options-Documentation).
 ```lua
 
 ---@type ProfileTemplate, Revenant
@@ -392,7 +392,7 @@ To enable this functionality for a profile, the "noMacroExtension" option needs 
 
 Which macro extension enabled, when a profile binds a macro to a button that also has a macro bound to it by the "parent" profile, revenant will decide whether or not to keep the child binding, based on comparing both macros' triggers.
 
-There are five trigger relevant properties: [gshift](), [mode](), [mkey](), [condition]() and [area]().  
+There are five trigger relevant properties: [gshift](./Macro-Overview#gshift), [mode](./Macro-Overview#mode), [mkey](./Macro-Overview#mkey), [condition](./Macro-Overview#condition) and [area](./Macro-Overview#area).  
 If any of these properties are different between the parent profile's macro and the child profiles macro then instead of the child macros binding overriding the parent binding, both macros are merged into one, so both can still trigger.
 
 ```lua
@@ -623,4 +623,4 @@ profile.config = {extends = "ProfileA"}
 
 ```
 ## hooks
-A number of event hooks that allow the injection of custom logic at specific points in the script. See [Advanced Lua integration]().
+A number of event hooks that allow the injection of custom logic at specific points in the script. See [Advanced Lua integration](./Advanced-lua-integration).
