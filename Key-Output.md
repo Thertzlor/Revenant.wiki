@@ -1,7 +1,7 @@
 In the end, every mouse profile comes down to pressing keyboard keys. Sometimes we want to press a specific key, sometimes we want to type out a string made out of multiple key presses. Here we will go over how strings and key names are processed.
 
 In general Revenant should be able to produce any character on the keyboard, plus uppercase letters and on a German keyboard accented letters like `ò`, `Á` and so on.  
-If you want to know the exact keys supported, you can look through the key-map files for each of the currently included locales which are are [en-US](), [en-GB]() and [de-DE](), more perhaps coming later.
+If you want to know the exact keys supported, you can look through the key-map files for each of the currently included locales which are are [en-US](https://github.com/Thertzlor/Revenant/blob/main/configs/keyboard_en-US.lua), [en-GB](https://github.com/Thertzlor/Revenant/blob/main/configs/keyboard_en-GB.lua) and [de-DE](https://github.com/Thertzlor/Revenant/blob/main/configs/keyboard_de-DE.lua), more perhaps coming later.
 
 Extended unicode characters are not yet supported as characters need to be able to be produced by the keyboard and unicode input is rather inconsistent.
 
@@ -21,7 +21,7 @@ k.m4 = { 'lctrl' 'a' ,type="key"}
 ```
 Multiple modifier prefixes can be stacked. The combination `*~a` resolves to `control+shift+a`, with the order of the modifier codes determining which key is pressed down first.
 
-Modifier prefixes only apply to the next non-modifier key. This means that `#~ab` resolves to `alt+shift+a` followed by a normal input `b` without any modifiers pressed. To wrap longer key sequences in modifiers the [expanded key macro notation]() or the [key wrap macro]() can be used.
+Modifier prefixes only apply to the next non-modifier key. This means that `#~ab` resolves to `alt+shift+a` followed by a normal input `b` without any modifiers pressed. To wrap longer key sequences in modifiers the [expanded key macro notation](./Key-Macro#complete-syntax) or the [key wrap macro](./Wrap-Key-Macro) can be used.
 
 The quick modifiers will always use the *left* version of the modifier left-shift, left-alt and so on. Combinations the right positioned modifiers needs to be done with the expanded notation using `rcontrol`, `ralt` etc.
 
@@ -89,7 +89,7 @@ The following special escape sequences are provided, note that those are escaped
 # Logitech key names
 This section lists all key names recognized by the logitech API for key presses.  
 When using a normal key macro any string equal to one of the logitech key names will be interpreted as that key, any Revenant defined escape sequence can of course also be used.  
-Note that when used in a [Sequence Macro](), the string is *not* resolved to a key but read as key sequence.
+Note that when used in a [Sequence Macro](./Sequence-Macro), the string is *not* resolved to a key but read as key sequence.
 
 ```lua
 -- Logitech notation
