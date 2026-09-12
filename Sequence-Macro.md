@@ -15,8 +15,10 @@ Examples:
 -- A simple example: output "ab", wait 500ms, then output "cd"
 k.m3 = { type="sequence","ab",500,"cd" }
 
--- This more complex example with sub-macros and loops was used to navigate into a nested submenu of a game that doesn't support key bindings, with pauses to wait for UI transitions.
--- In words: Press escape wait 300ms, then press down and wait 25ms five times, after 200ms press enter and left separated with a 250ms wait and then press enter twice.
+-- This more complex example with sub-macros and loops was used to navigate into a nested submenu 
+-- of a game that doesn't support key bindings, with pauses to wait for UI transitions.
+-- In words: Press escape wait 300ms, then press down and wait 25ms five times, 
+-- after 200ms press enter and left separated with a 250ms wait and then press enter twice.
 -- Also note the use of shorthand notation in the sub-macro for brevity.
 k.m4 = {type = "sequence", "/e", 300, {t="s", "/d", 25, l = 5}, 200, "\n", 250, "/l", 250, "\n\n"}
 ```
@@ -82,10 +84,12 @@ Manual delays in the form of numeric entries in the sequence override this setti
 -- Writes "a", "b" and "c", waiting for 300 milliseconds between each letter.
 k.m3 = { type="sequence", "abc", actionDelay=300 }
 
--- This sequence behaves identically to the one above, as both the delay inside a string and the delay between sequence items is controlled by the same actionDelay value.
+-- This sequence behaves identically to the one above, as both the delay inside a string 
+-- and the delay between sequence items is controlled by the same actionDelay value.
 k.m4 = { type="sequence", "ab","c", actionDelay=300 } 
 
--- Here a manual delay overrides the general setting, resulting in a 300ms delay between "a" and "b" followed by a 500ms delay before "c"
+-- Here a manual delay overrides the general setting, 
+-- resulting in a 300ms delay between "a" and "b" followed by a 500ms delay before "c"
 k.m5 = { type="sequence", "ab",500,"c", actionDelay=300 }
 
 ```
@@ -114,7 +118,7 @@ There's always a miniscule variance in any timing, so variance settings of less 
 ```lua
 
 -- Simple application of actionVariance
-k.m3 = { type="sequence", "This macro randomly waits between 250ms and 350ms after typing each letter.", actionDelay=300, actionVariance=100 }
+k.m3 = { type="sequence", "randomly waiting between 250ms and 350ms after typing each letter.", actionDelay=300, actionVariance=100 }
 
 ```
 ## keyVariance
@@ -125,7 +129,8 @@ keyVariance works the same as the [actionVariance](#actionvariance) option but b
 The range is given in milliseconds. setting a keyDelay of 50ms and an actionVariance of 20ms the actual delay will be anywhere between 40ms and 60ms.
 ```lua
 
--- While the duration between each press of "a" is always 100ms, the duration of how long the "a" button is pressed will randomly fluctuate between 20 and 120 milliseconds (70 +/- 50)
+-- While the duration between each press of "a" is always 100ms, 
+-- the duration of how long the "a" button is pressed will randomly fluctuate between 20 and 120 milliseconds (70 +/- 50)
 k.m3 = { type="sequence", "aaaaaaaaaaaaa", keyDelay=100, keyDelay=70, keyVariance=50 }
 
 ```
