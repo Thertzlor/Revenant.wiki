@@ -21,7 +21,7 @@
 * [DPI Macro](./DPI-Macro)
 * [External Macro](./External-Macro)
 * [Log Macro](./Log-Macro)
-* [LCD Profile Documentation Macro](./Documentation-Macro)
+* [Documentation Macro](./Documentation-Macro)
 * [Pagination Macro](./Pagination-Macro)
 * [Control Macro](./Control-Macro#continuous-macro-control)
 * [Key Buffer Macro](./Key-Buffer-Macro)
