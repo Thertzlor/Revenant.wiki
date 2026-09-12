@@ -44,7 +44,7 @@ If no type is provided or the macro is provided as a simple string it will be au
 * **Control Macros**  
    Control currently running macros or set cycle properties.
    * `macrocontrol`, `mc`: [Continuous Macro Control](./Control-Macro#continuous-macro-control)
-   * `cyclecontrol`, `cc`: [Cycle Macro Control](./Control-Macro.md#cycle-macro-control)
+   * `cyclecontrol`, `cc`: [Cycle Macro Control](./Control-Macro#cycle-macro-control)
 
 * **Input Modifier Macros**  
    Macros for modifying the behavior of *other* key inputs.
@@ -89,7 +89,7 @@ You can set the value to `0` to designate a macro that will explicitly run in *e
 If you have named modes in your configuration, their names and numerical index can be used interchangeably.
 
 By default Revenant assumes 3 modes per device just like LGS which also includes triggering the native LGS mode change for backlight and UI feedback.  
-It's possible to alter this behavior, add or remove modes or just generally decouple the Revenant modes from the LGS modes, details can be found in the [Functionality](./Mode-Change-Macro.md#functionality) Section of the Mode change Macro Documentation.  
+It's possible to alter this behavior, add or remove modes or just generally decouple the Revenant modes from the LGS modes, details can be found in the [Functionality](./Mode-Change-Macro#functionality) Section of the Mode change Macro Documentation.  
 
 The `mode` option also supports testing for a list of different modes as well as negated mode checks (by prefixing the mode number or name with a minus).  
 ```lua
