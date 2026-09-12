@@ -279,7 +279,7 @@ k.m4 = { type="toggleflag","test", condition="m3"}
 -- This sequence can only be started when the 'test' flag is set.
 k.m5 = { "123456789" , actionDelay = 500 , condition = ".test" , type = "sequence", name = "counter" }
 
--- Triggers the 'a' key but only while the 'counter' sequence is running and the middle mouse button is NOT pressed.
+-- Triggers the 'a' key but only when the 'counter' sequence is running and the middle mouse button is NOT pressed.
 k.m6 = {"a", condition = { ":counter" , "-m3" }}
 
 ```
