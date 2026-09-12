@@ -14,7 +14,8 @@ k.m3 = { type="holdkey","a","b","c", holdTime=200 }
 -- A more advanced hold key example for a "charged move" input:
 -- In words: When the key is pressed, "x" is pressed down immediately because of the "init" option.
 -- If the key is released within less than a second "x" is simply released.
--- If released later than 1 second, the release of "x" is followed by an output of "yz" (but only after keyup because of the "hold" release mode).
+-- If released later than 1 second, the release of "x" is followed 
+-- by an output of "yz" (but only after keyup because of the "hold" release mode).
 k.m4 = {
    type = "holdkey",
    { "x", type = "keydown" }, 
@@ -58,7 +59,8 @@ k.m3 = { type="holdkey", "", 300, "hello" }
 
 
 -- Empty actions can be positioned anywhere.
--- If held for less than 300ms this macro outputs "a", if held between 300 and 600ms it does nothing, and if held for longer than 600ms it outputs "c".
+-- If held for less than 300ms this macro outputs "a", if held between 300 and 600ms it does nothing, 
+-- and if held for longer than 600ms it outputs "c".
 k.m4 = { type="holdkey", "a", 300, "", 300, "c" }
 
 ```
@@ -74,7 +76,8 @@ This is useful for when have a hold key macro held down and you change your mind
 k.m4 = { type="holdkey","a","b","c", holdTime=200, release="hold", name = "holder"}
 
 -- Press this key while the hold key named "holder" is still held down to prevent any action on release.
--- This works well if the hold key is on the thumb-pad an the control on one of the buttons you reach with another finger. 
+-- This works well if the hold key is on the thumb-pad an the control on 
+-- one of the buttons you reach with another finger. 
 k.m3 = { type="macrocontrol", "holder" }
 
 ```
@@ -126,13 +129,16 @@ This option controls how timing settings are interpreted.
 -- 401ms+ = "c"
 k.m3 = { type="holdkey", "a",200",b",200,"c", holdMode="relative" }
 
--- The same timings as m3 in "absolute" mode: each timing value is the number milliseconds since the button has been pressed. The second manual value is 400 because the second step has not "reset" the timer.
+-- The same timings as m3 in "absolute" mode: each timing value is the number milliseconds 
+-- since the button has been pressed. The second manual value is 400 
+-- because the second step has not "reset" the timer.
 -- 0ms - 200ms = "a"
 -- 201ms - 400ms = "b"
 -- 401ms+ = "c"
 k.m4 = { type="holdkey", "a",200",b",400,"c", holdMode="absolute" }
 
--- In the additive mode, any manual timing values are added to the default holdTime value, in this case 200ms. Use positive values for longer steps, or negative values for shortened steps.
+-- In the additive mode, any manual timing values are added to the default holdTime value, 
+-- in this case 200ms. Use positive values for longer steps, or negative values for shortened steps.
 -- 0ms - 300ms (0 + 200 + 100) = "a"
 -- 301ms - 450ms  (300 + 200 + (-50)) = "b"
 -- 451ms+ = "c"
@@ -151,10 +157,12 @@ This option accepts the following values:
 
 ```lua
 
--- The default behavior: after 200ms the key outputs "b", even if not released, but if released earlier it outputs "a"
+-- The default behavior: after 200ms the key outputs "b", even if not released, 
+-- but if released earlier it outputs "a"
 k.m3 = { type="holdkey", "a","b", holdTime= 200, release = "auto" }
 
--- Nothing happens until the button is released. If released after less than 200ms the button outputs "a", after more than 200ms it outputs "b".
+-- Nothing happens until the button is released. If released after less than 200ms 
+-- the button outputs "a", after more than 200ms it outputs "b".
 k.m3 = { type="holdkey", "a","b", holdTime= 200, release = "hold" }
 
 ```
