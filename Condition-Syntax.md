@@ -52,7 +52,8 @@ Of course, we can also mix in negative checks by chaining the `"|"` notation, or
 ```lua
 
 -- A sequence of negated checks.
--- This button triggers if any button besides m3 was pressed followed by any button besides m4 and any button besides m5.
+-- This button triggers if any button besides m3 was pressed 
+-- followed by any button besides m4 and any button besides m5.
 k.m6 = {"a", condition = "|m3-|m4-|m5"} 
 
 -- Mixing positive and negative checks. 
@@ -104,7 +105,8 @@ You can also provide more than one list of conditions, as well as lists of lists
 
 k.m3 = {
    "x", type="key",
-   -- "x" can only be pressed if either the seqA and seqB sequence macros are both running or the "flagA" flag is set but "flagB" is not.
+   -- "x" can only be pressed if either the seqA and seqB sequence macros are both running 
+   -- or the "flagA" flag is set but "flagB" is not.
    condition = {
                   {
                      ":seqA",":seqB",
