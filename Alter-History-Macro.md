@@ -10,7 +10,8 @@ k.m3 = "a"
 -- only triggers if neither of the last three buttons pressed was m3.
 k.m4 = { "b", condition = "|m3-|m3-|m3" }
 
--- If we press m3 followed by this button, m4 will be able to trigger again despite m3 having been the second to last button pressed.
+-- If we press m3 followed by this button, m4 will be able to trigger again 
+-- despite m3 having been the second to last button pressed.
 k.m5 = { type = "alterhistory" }
 
 ```
