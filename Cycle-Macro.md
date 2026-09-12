@@ -70,7 +70,8 @@ Values have to be positive, `0` will be ignored.
 For example, if you have a cycle with three positions and you set the *start* value to `2`, the cycle will start at position 1 but after completing will jump to position *2* and continue from there. The command at position 1 will not be reached again until the entire cycle is cancelled and restarted.
 ```lua
 
--- initially starts at 1 ("a") but after getting to 3 ("c") will cycle back to 2 ("b") and continues cycling between "b" and "c".
+-- initially starts at 1 ("a") but after getting to 3 ("c") will cycle back to 2 ("b") 
+-- and continues cycling between "b" and "c".
 k.m3 = { type="cycle", "a","b","c", range = {2} }
 
 ```
@@ -78,7 +79,8 @@ k.m3 = { type="cycle", "a","b","c", range = {2} }
 A cycle with 3 positions with the end value set to `2` will only cycle between positions 1 and 2, never reaching 3.
 ```lua
 
--- The second value of the range option is 2, so when the macro reaches position 2 ("b"), it will never continue to 3 ("c"), but instead cycle back to 1 ("a").
+-- The second value of the range option is 2, so when the macro reaches position 2 ("b"), 
+-- it will never continue to 3 ("c"), but instead cycle back to 1 ("a").
 -- since the first position of the range table is 0, it is ignored and the default value of 1 is used.
 k.m3 = { type="cycle", "a","b","c", range = {0,2} }
 
@@ -101,7 +103,8 @@ If the length of the command table is not divisible by the interval the remainde
 -- Will cycle between "a" and "c", skipping "b" and "d" every time. 
 k.m3 = { type="cycle", "a","b","c","d", interval=2 }
 
--- Results in a cycle of "a", "c", "b", "a", "c" and so on, as odd and even cycles end up skipping different positions.
+-- Results in a cycle of "a", "c", "b", "a", "c" and so on,
+-- as odd and even cycles end up skipping different positions.
 k.m4 = { type="cycle", "a","b","c", interval=2 }
 
 ```
@@ -141,10 +144,12 @@ k.m5 = { type="cycle", "a","b","c", limit=3, finish="reset" }
 
 -- In the following example "reset" DOES make a difference:
 -- This cycle initializes at "a" but after hitting "c" cycles back from "b" for the next two cycles.
--- Finally, after reaching "c" for the third time it is reset back to "a" and completes another 3 cycles before resetting again.
+-- Finally, after reaching "c" for the third time it is reset back to "a" 
+-- and completes another 3 cycles before resetting again.
 k.m6 = { type="cycle", "a","b","c", range={2,0,1}, limit=3, finish="reset" }
 
--- By putting a key macro into the finish option, this button will start acting as a "d" key after completing its cycle 3 times.
+-- By putting a key macro into the finish option, this button will start acting as a "d" key 
+-- after completing its cycle 3 times.
 -- Any type of macro can be used.
 k.m7 = { type="key", "a","b","c", type="cycle", limit=3, finish={"d"} }
 
@@ -163,10 +168,12 @@ There are four possible values:
 
 ```lua
 
--- Inheriting the status is the default behavior. When the parent's position is reset after 2 seconds, the nested cycle's position is reset too.
+-- Inheriting the status is the default behavior. 
+-- When the parent's position is reset after 2 seconds, the nested cycle's position is reset too.
 k.m3 = { type="cycle",  "a","b",{ type="cycle", "c","d","e", inherit="status"}, cancel=2000}
 
--- Inheritance is turned off, even if the position of the parent resets, the nested cycle will continue from its last position once triggered again.
+-- Inheritance is turned off, even if the position of the parent resets, 
+-- the nested cycle will continue from its last position once triggered again.
 k.m4 = { type="cycle",  "f","g",{ type="cycle", "h","i","j", inherit="none"}, cancel=2000}
 
 ```
