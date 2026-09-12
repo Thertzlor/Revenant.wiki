@@ -10,7 +10,7 @@ As the basic building blocks of any key binding, the standard key macro is used 
 
 The key macro only needs to be actually declared for [key combinations](#key-combinations), in which case the `type` value is `key` or `k` in short.
 
-If the assignment consists of a single key name (full list of key names recognized by LGS [here](./Key-Output.md#logitech-key-names)) or a single key combination, the down and up actions are bound directly to the button press. The key is pressed when the mouse button is pressed and stays down until the button is released.
+If the assignment consists of a single key name (full list of key names recognized by LGS [here](./Key-Output#logitech-key-names)) or a single key combination, the down and up actions are bound directly to the button press. The key is pressed when the mouse button is pressed and stays down until the button is released.
 
 When the assigned string is a key sequence, e.g. any string that is not a key name, it is simply typed out, each component key is pressed and released in sequence. In this case nothing happens when the button is released.
 ```lua
