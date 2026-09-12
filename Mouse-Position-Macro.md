@@ -57,7 +57,8 @@ Setting multiple points is generally only useful if the [duration](#duration) or
 ```lua
 
 -- A Macro describing a zig-zag mouse movement.
-k.m3 = { type = "mouseposition", {"30%","45%"}, {"40%","55%"},{"50%","45%"},{"60%","55%"},{"70%","45%"} duration = 2000 }
+k.m3 = { type = "mouseposition", {"30%","45%"}, {"40%","55%"},{"50%","45%"},{"60%","55%"},{"70%","45%"}, 
+         duration = 2000 }
 
 ```
 While Revenant is moving the cursor, it has complete control over it until the movement ends. If you attempt to move the mouse manually while a Mouse Position Macro is in progress, the mouse will simply snap back to its predetermined path on the next polling event.
