@@ -9,7 +9,8 @@ An advanced macro that copies the contents of another macro but is treated as an
 -- A sequence macro outputting the string "This is a green button."
 k.m3 = { type="sequence", "This is a ","green"," button.", name="macro_green" }
 
--- An instance derived from "macro_green", adding a "loop" option and changing the text to "This is a yellow button."
+-- An instance derived from "macro_green", adding a "loop" option 
+-- and changing the text to "This is a yellow button."
 k.m4 = { type="instance", "macro_green", loop=2, update={ "yellow", selector=2, method="replace" } }
 
 ```
@@ -29,7 +30,8 @@ k.m3 = { type="cycle", "a", "b", "c", "d", name = "macro_a" }
 -- This is because under the hood there is only one macro triggered by both buttons.
 k.m4 = { type="link", "macro_a" }
 
--- The instance macro also has the exact same functionality as the target, but is an new macro with an independent state.
+-- The instance macro also has the exact same functionality as the target, 
+-- but is an new macro with an independent state.
 -- Here, the cycle on m5 can be in a different position than the one on m3. 
 k.m5 = { type="instance", "macro_a" }
 
@@ -95,8 +97,10 @@ Only the *result* of the resolved Instance is actually processed, and via the [s
 -- However, as it is designated as a template it isn't checked.
 k.m3 = { type = "sequence", "test", 300 , name = "example_macro", template = true, loop = "_val" } 
 
--- The substitute option of the instance macro replaces the placeholder value "_val" with something more sensible (5).
--- When the resolved macro is checked and processed all values are valid: { "test", 300 , type = "sequence", loop = 5 } 
+-- The substitute option of the instance macro replaces the placeholder value "_val" 
+-- with something more sensible (5).
+-- When the resolved macro is checked and processed all values are valid: 
+-- { "test", 300 , type = "sequence", loop = 5 } 
 k.m4 = { type = "instance", "example_macro", substitute = {_val = 5} } 
 
 ```
@@ -140,10 +144,12 @@ The replacement applies to all values of the target macro, including the content
 ```lua
 
 -- An example template macro with a nested child macro.
-k.m3 = { type="cycle", {type="sequence","_a",500, "b","c"}, "_a", cancel = "_cancel" , template=true, name="macro_a"}
+k.m3 = { type="cycle", {type="sequence","_a",500, "b","c"}, "_a", cancel = "_cancel" , template=true,
+         name="macro_a"}
 
 -- An instance for macro_a with substitution.
--- Note how both the "_a" value is replaced with "x" both directly on the macro as well as the child sequence macro.
+-- Note how both the "_a" value is replaced with "x" both directly on the macro 
+-- as well as the child sequence macro.
 -- Also note how the value of the "cancel" option ("_cancel") is replaced with the value 1000.
 -- The resolved macro: { type="cycle", {type="sequence","x",500, "b","c"}, "x", cancel = 1000  }
 k.m4 = { type="instance", "macro_a", substitute={ _a="x", _cancel = 1000 } }
@@ -163,7 +169,9 @@ However the replacement does not apply to a macros that are merely referenced vi
 -- A sequence macro 
 k.m3 = { type="sequence", "_a","b", name="sub_seq" }
 
--- this sequence executes our "sub_seq" macro twice, once as a named link (analogous to { type="link","sub_seq" }), once as a new instance, and appends another "_a"
+-- this sequence executes our "sub_seq" macro twice, 
+-- once as a named link (analogous to { type="link","sub_seq" }), 
+-- and once as a new instance, and appends another "_a"
 k.m4 = { type="sequence", {"sub_seq"} , {type="instance", "sub_seq"}, "_a", name ="example_seq" } 
 
 -- This instance replaces the value "_a" with "x".
@@ -215,16 +223,19 @@ Valid values for the `selector` option are:
 -- A target macro with multiple nested child macros to demonstrate deep selection.
 k.m3 = { type="sequence", {type="cycle", "a","b","c", limit=3, finish={type="keytoggle", "k"} }, "d","e", loop=2, name="example_sequence" }
 
--- An instance with a single simple update definition. The macro in the first position of the sequence is replaced with the string "c".
+-- An instance with a single simple update definition. The macro in the first position of 
+-- the sequence is replaced with the string "c".
 -- The resolved macro: { type="sequence", "c", "d","e", loop = 2}
 k.m4 = { type="instance", "example_sequence",  update={"c", selector = 1, method="replace" } }
 
 
 -- Another instance, this time with multiple updates and advanced selectors.
--- The resolved macro: { type="sequence", {type="cycle", "a","b","c", limit=3, finish={type="key", "k"} }, "d","e", loop = 3 }
+-- The resolved macro: 
+-- { type="sequence", {type="cycle", "a","b","c", limit=3, finish={type="key", "k"} }, "d","e", loop = 3 }
 k.m5 = { type="instance", "example_sequence", update = { 
    -- A key based update setting the "loop" option to 3.
-   -- Selecting an option with a single string, (meaning it's on the top level of the target macro), is technically the same as an option override for that property.
+   -- Selecting an option with a single string, (meaning it's on the top level of the target macro), 
+   -- is technically the same as an option override for that property.
    { 3, selector = "loop", method="replace" }, 
 
    -- A deeper selector.
@@ -264,13 +275,16 @@ k.m6 = { type="instance", "t_macro", update={ selector=2, method="delete" } }
 -- The resolved macro: { type="cycle", "c" }
 k.m7 = { type="instance", "t_macro", update={1, selector=2, method="delete" } }
 
--- For this instance, we override the entries of the command list with our list contents ("x", "y"), starting at position 2. 
--- This is different from the regular "replace" method, which would have overridden "b" with the entire list object.
+-- For this instance, we override the entries of the command list with our list contents ("x", "y"),
+-- starting at position 2. 
+-- This is different from the regular "replace" method, which would 
+-- have overridden "b" with the entire list object.
 -- The resolved macro: { type="cycle", "a","x","y" }
 k.m8 = { type="instance", "t_macro", update={ {"x","y"}, selector=2, method="listreplace" } }
 
 -- For this instance, we insert the the list contents "x" and "y", into the command list starting at position 2. 
--- This is different from the regular "insert" method, which would have inserted the entire list object at position 2.
+-- This is different from the regular "insert" method, 
+-- which would have inserted the entire list object at position 2.
 -- The resolved macro: { type="cycle", "a","x","y","b","c" }
 k.m9 = { type="instance", "t_macro", update={ {"x","y"}, selector=2, method="listinsert" } }
 
@@ -290,8 +304,10 @@ k.m4 = { type="cycle", "a","b","c", name="t_macro" }
 k.m5 = { type="instance", "t_macro", update = {2, selector = 3, source="s_macro", method="replace"} }
 
 -- It's allowed to have target and source macro be the same.
--- Here we use two update definitions to create an instance where the first and third entries of "t_macro" are switched.
--- Note that when selecting values from the same macro, we always operate on the macro's original unmodified state.
+-- Here we use two update definitions to create an instance where 
+-- the first and third entries of "t_macro" are switched.
+-- Note that when selecting values from the same macro, we always operate on 
+-- the macro's original unmodified state.
 -- The resolved macro: { type="cycle", "c","b","a" }
 k.m6 = { type="instance", "t_macro", update = {
    {1, selector = 3, source="t_macro", method="replace"},
