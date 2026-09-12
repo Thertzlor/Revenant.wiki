@@ -342,7 +342,8 @@ Locking applies to 5 of the generic macro options previously discussed:
 Each option can be unlocked separately, but `unlock` also accepts a list to unlock multiple checks.
 ```lua
 
--- The 'gshift' check is unlocked, so if this button is released after the G-shift key, the "a" key remains pressed.
+-- The 'gshift' check is unlocked, so if this button is released after the G-shift key, 
+-- the "a" key remains pressed.
 k.m3 = { "a" gshift = 1, unlock = "gshift" }
 
 -- Providing a list to unlock both gshift and mode checks.
@@ -358,7 +359,8 @@ Note that this function only runs once when the macro is initialized and **not**
 When the function is called, the command part is passed as the first argument, and the options as the second and it needs to return both in the same order.
 ```lua
 
--- You would think this macro would change the mode to 1 but it actually changes it to 2 because the process function doubles the 1.
+-- You would think this macro would change the mode to 1 
+-- but it actually changes it to 2 because the process function doubles the 1.
 k.m3={ 1 type = "mode" process = function(arg,opts) return {arg[1] * 2}, opts end}
 
 ```
@@ -373,7 +375,7 @@ Allowing invalid template macros is done for the purpose of the `update` and `su
 -- It generally makes sense to define templates in the library table of your profile instead of a key.
 k.m3={ type="sequence","abc", 300, "def", template = true,  name = "example"}
 
--- Once parsed by an instance macro, the action of the "example" macro are no longer a template and can be executed.
+-- Once parsed by an instance macro, the "example" macro is no longer a template and can be executed.
 k.m4 = { type="instance","example" }
 
 ```
@@ -466,7 +468,8 @@ Define how the the Macro is triggered and played. Valid play modes are:
 
 -- Example sequence printing "test1" and "test2" in a loop.
 -- play mode "normal": Pressing the button once starts the sequence. 
--- Pressing it second time will restart the sequence again from the beginning (behavior can be changed via the "stack" option).
+-- Pressing it second time will restart the sequence again from the beginning
+-- (behavior can be changed via the "stack" option).
 k.m3 = { type="sequence", "test1",200,"test2",200, loop=-1 , play="normal" }
 
 -- play mode "toggle": Pressing the button once starts the sequence, pressing it again stops it.
@@ -497,14 +500,16 @@ This option defines what happens when an async macro is triggered while another 
 
 ```lua
 
--- An infinite loop of printing from 1 through 5. With the stack value set to 0, any additional press of this button will cause this sequence to restart from 1 immediately. 
+-- An infinite loop of printing from 1 through 5. With the stack value set to 0
+-- any additional press of this button will cause this sequence to restart from 1 immediately. 
 -- This is the default behavior.
 k.m3 = { type="sequence", "1","2","3","4","5", loop=-1, stack=0 }
 
 -- In this case the sequence is cancelled with a second press. Similar to the "toggle" play option.
 k.m4 = { type="sequence", "1","2","3","4","5", loop=-1, stack=1 }
 
--- Here, the sequence does not naturally loop, but you can press the button before the end of the sequence is reached to make it start again *after* the current run has finished.
+-- Here, the sequence does not naturally loop, but you can press the button 
+-- before the end of the sequence is reached to make it start again *after* the current run has finished.
 k.m5 = { type="sequence", "1","2","3","4","5", stack=2 }
 
 -- After the first press the sequence continues to run, no matter how often the button is pressed again.
@@ -527,7 +532,8 @@ k.m3 = { type="sequence", "a","b","c","d", loop=-1, fragile=true }
 -- Pressing this or any other button will cancel the sequence on m3.
 k.m4="x"
 
--- without the cancel option (and fragileThreads set to false) this sequence will keep looping even when m4 is pressed.
+-- without the cancel option (and fragileThreads set to false) this sequence will keep looping 
+-- even when m4 is pressed.
 k.m5 = { type="sequence", "a","b","c","d", loop=-1 }
 
 ```
@@ -555,11 +561,13 @@ k.m3 = { type="sequence", "test",200, loop=-1 }
 -- The default behavior. The m3 sequence is immediately interrupted when this sequence is executed.
 k.m4 = { type="sequence", "abc", interrupts=true }
 
--- If the m3 sequence is running when this one is initiated the "abc" output will simply be interweaved into the repeated "test" outputs.
+-- If the m3 sequence is running when this one is initiated 
+-- the "abc" output will simply be interweaved into the repeated "test" outputs.
 -- This means the actual output could be "atebsct" or a similar combination, depending on timing.
 k.m5 = { type="sequence", "abc", interrupts=false}
 
--- Not only does the "exclusive" setting cancel m3 or any other running sequences, it also prevents any further macro action from executing while this sequence is running.
+-- Not only does the "exclusive" setting cancel m3 or any other running sequences, 
+-- it also prevents any further macro action from executing while this sequence is running.
 k.m6 = { type="sequence", "abc", interrupts="exclusive"}
 
 -- Works the same way as "exclusive", but after this sequence finishes the m3 sequence unpauses and continues.
@@ -577,11 +585,13 @@ But let's say we **want** a child macro to start executing an action that plays 
 
 ```lua
 
--- This sequence uses the parallel option to move the mouse while typing the second part of its output at the same time.
+-- This sequence uses the parallel option to move the mouse 
+-- while typing the second part of its output at the same time.
 k.m3 = { 
    type="sequence", 
    "I will start moving the mouse NOW!", 
-   { type="mouseposition", {200, 200}, {200, -200}, {200, 200}, {200, -200}, relative = true, duration = 1000, parallel = true }, 
+   { type="mouseposition", {200, 200}, {200, -200}, {200, 200}, {200, -200}, 
+     relative = true, duration = 1000, parallel = true }, 
    " ...and I keep typing it's moving." 
 }
 
