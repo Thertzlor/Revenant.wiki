@@ -8,7 +8,7 @@
 * [Condition Syntax](./Condition-Syntax)
 * [Advanced lua Integration](./Advanced-lua-Integration)
 ## Macros:
-* [Key Macro](/Key-Macro)
+* [Key Macro](./Key-Macro)
 * [Sequence Macro](./Sequence-Macro)
 * [Cycle Macro](./Cycle-Macro)
 * [Group Macro](./Group-Macro)
