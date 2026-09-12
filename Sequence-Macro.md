@@ -118,7 +118,8 @@ There's always a miniscule variance in any timing, so variance settings of less 
 ```lua
 
 -- Simple application of actionVariance
-k.m3 = { type="sequence", "randomly waiting between 250ms and 350ms after typing each letter.", actionDelay=300, actionVariance=100 }
+k.m3 = { type="sequence", "randomly waiting between 250ms and 350ms after typing each letter.",
+         actionDelay=300, actionVariance=100 }
 
 ```
 ## keyVariance
@@ -130,7 +131,8 @@ The range is given in milliseconds. setting a keyDelay of 50ms and an actionVari
 ```lua
 
 -- While the duration between each press of "a" is always 100ms, 
--- the duration of how long the "a" button is pressed will randomly fluctuate between 20 and 120 milliseconds (70 +/- 50)
+-- the duration of how long the "a" button is pressed will randomly fluctuate
+-- between 20 and 120 milliseconds (70 +/- 50)
 k.m3 = { type="sequence", "aaaaaaaaaaaaa", keyDelay=100, keyDelay=70, keyVariance=50 }
 
 ```
@@ -148,14 +150,13 @@ When the sequence loops any adjustments are reset when starting the next loop. W
 A dynamic timing adjustment within a nested sequence will only affect the timings within that nested sequence, leaving timings of any following commands in the parent sequence unaffected 
 ```lua
 
--- A minimal example; The "abc" output uses a delay of 200ms, the "def" part uses the 400ms defined in the Dynamic Timing Adjustment
+-- A minimal example; The "abc" output uses a delay of 200ms, 
+-- the "def" part uses the 400ms defined in the Dynamic Timing Adjustment
 k.m3 = { type="sequence", "abc", { 400 }, "def" , actionDelay=200 }
 
 -- Example utilizing all adjustments
-k.m4 = { type="sequence", "abc", { 400, 20, 100, 80 }, "def", 100, "ghi" , actionDelay=200, keyDelay=20, actionVariance=0, keyVariance=0 }
-
--- Example utilizing all adjustments
-k.m4 = { type="sequence", "abc", { 400, 20, 100, 80 }, "def", 100, "ghi" , actionDelay=200, keyDelay=20, actionVariance=0, keyVariance=0 }
+k.m4 = { type="sequence", "abc", { 400, 20, 100, 80 }, "def", 100, "ghi", 
+         actionDelay=200, keyDelay=20, actionVariance=0, keyVariance=0 }
 
 ```
 ### Special Negative Values
@@ -169,11 +170,9 @@ The answer is that specific negative values act as special operators:
 * **-3** = Leave the timing unaffected (will retain values from previous dynamic timing adjustments).
 ```lua
 
--- A minimal example; The "abc" output uses a delay of 200ms, the "def" part uses the 400ms defined in the Dynamic Timing Adjustment
-k.m3 = { type="sequence", "abc", { 400 }, "def" , actionDelay=200 }
-
-
-k.m4 = { type="sequence", "abc", { 400, 20, 100, 80 }, "def" , actionDelay=200, keyDelay=20, actionVariance=0, keyVariance=0 }
+-- "def" will use an actionDelay value of 400 but whatever keyDelay value was set in the options
+-- instead of the value defined on the macro itself.
+k.m3 = { type="sequence", "abc", { 400, -2 }, "def" , actionDelay=200, keyDelay=40 }
 
 ```
 ## Timing Inheritance
@@ -181,13 +180,17 @@ When nesting another sequence macro within a sequence, the child sequence will i
 ```lua
 
 -- A simple example.
--- both the "a" and "b" press from the main sequence AND the "c" and "d" press from the nested sequence have an actionDelay of 40ms and keyDelay of 20ms, even though the nested sequence specifies no options.
+-- both the "a" and "b" press from the main sequence AND the "c" and "d" press from the nested sequence 
+-- have an actionDelay of 40ms and keyDelay of 20ms, even though the nested sequence specifies no options.
 -- The nested sequence simply inherits the setting from the parent sequence.
 k.m3 = { type="sequence", "ab", { "cd", type ="sequence" }, actionDelay=40, keyDelay=20 }
 
 -- A more complex example.
--- The first nested sequence inherits only the actionDelay from its parent because it specifies its own keyDelay.
--- A dynamic timing adjustments sets the actionDelay to 60ms and keyDelay to 40ms, and since the second nested sequence comes after the adjustment it also inherits the adjusted value at that point. 
+-- The first nested sequence inherits only the actionDelay from its parent 
+-- because it specifies its own keyDelay.
+-- A dynamic timing adjustments sets the actionDelay to 60ms and keyDelay to 40ms, 
+-- and since the second nested sequence comes after the adjustment it also inherits 
+-- the adjusted value at that point. 
 k.m3 = { type="sequence", "ab", { "cd", type ="sequence", keyDelay=15 }, {60,30}, "e", { "fg", type ="sequence" } , actionDelay=40, keyDelay =20 }
 
 ```
