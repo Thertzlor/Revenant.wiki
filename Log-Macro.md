@@ -34,7 +34,7 @@ k.m4 = { type="log", "This log message only shows up in the log.", noLCD=true }
 The amount of time the message should stay on the LCD screen in milliseconds.  
 set to `-1` to keep the message on the screen indefinetily.
 
-The default value of this option is set via the [LCDMessageDuration]() option
+The default value of this option is set via the [LCDMessageDuration](./Options-Documentation#lcdmessageduration) option
 
 ```lua
 
