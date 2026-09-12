@@ -24,7 +24,8 @@ Identical execution also means that the macro and link share the same state whic
 k.m3 = { type = "cycle", "a", "b", "c" name = "example cycle" }
 
 k.m4 = { type = "link", "example cycle" }
---both buttons share the same cycle state, using any button to advance the cycle one step will also cause the next press of the other button to continue from that step.
+--both buttons share the same cycle state, using any button to advance the cycle one step 
+-- will also cause the next press of the other button to continue from that step.
 
 ```
 To create copies of macros with individual states you can use the more advanced [Instance Macro](./Instance-Macro).
@@ -45,7 +46,8 @@ k.m4 = {
    "c"
 }
 
--- by manually enabling the blocking option on the link we recreate the exact me behavior as on the m3 button ("d" is blocked).
+-- by manually enabling the blocking option on the link we recreate 
+-- the exact same behavior as on the m3 button ("d" is blocked).
 k.m4 = {
    { type = "link", "target", blocking = true },
    "d"
@@ -67,7 +69,8 @@ profile.config = { defaultShift = 0 }
 -- macro that runs on g-shift is active. 
 k.m3 = { "a", gshift = 1, name = "shifted" }
 
--- This DOES NOT work as the link macro only triggers if G-shift is off but "shifted" only plays when G-shift is on.
+-- This DOES NOT work as the link macro only triggers if G-shift is off 
+-- but "shifted" only plays when G-shift is on.
 k.m4 = { type = "link", "shifted" }
 
 -- here the "gshift = 1" property of the "shifted" macro is overridden, so the macro actually triggers.
