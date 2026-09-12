@@ -45,7 +45,8 @@ If you target a [Hold Key Macro](./Hold-Key-Macro) with a control macro, and tri
 k.m4 = { type="holdkey", "a","b","c", holdTime=200, release="hold", name="holder"}
 
 -- Press this key while the hold key named "holder" is still held down to prevent any action on release.
--- This works well if the hold key is on the thumb-pad an the control on one of the buttons you reach with another finger. 
+-- This works well if the hold key is on the thumb-pad and 
+-- the control on one of the buttons you reach with another finger. 
 k.m3 = { type="macrocontrol", "holder" }
 
 ```
