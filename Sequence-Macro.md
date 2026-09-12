@@ -191,6 +191,7 @@ k.m3 = { type="sequence", "ab", { "cd", type ="sequence" }, actionDelay=40, keyD
 -- A dynamic timing adjustments sets the actionDelay to 60ms and keyDelay to 40ms, 
 -- and since the second nested sequence comes after the adjustment it also inherits 
 -- the adjusted value at that point. 
-k.m3 = { type="sequence", "ab", { "cd", type ="sequence", keyDelay=15 }, {60,30}, "e", { "fg", type ="sequence" } , actionDelay=40, keyDelay =20 }
+k.m3 = { type="sequence", "ab", { "cd", type ="sequence", keyDelay=15 }, {60,30}, "e", { "fg", type ="sequence" }, 
+         actionDelay=40, keyDelay =20 }
 
 ```
