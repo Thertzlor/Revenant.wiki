@@ -103,7 +103,8 @@ Revenant keeps track of three different key buffers, each scoped to a more speci
 
 ```lua
 
--- Pressing this button adds "a" to the global buffer, the output of any macro regardless of button or hardware family is affected by this buffer.
+-- Pressing this button adds "a" to the global buffer,
+-- the output of any macro regardless of button or hardware family is affected by this buffer.
 k.m3 = { type="keybuffer", "a" , scope="global" }
 
 -- Pressing this button adds "b" to the family key buffer that applies to all mouse buttons.
@@ -158,7 +159,9 @@ If this option is set to `true`, its value will override and replace any existin
 * **default value:** `false`
 ```lua
 
--- This buffer is exclusive. Even if m4 has been pressed before and the contents of the global buffer are currently "b" (or multiple "b"s), they will be overridden with a single "a".
+-- This buffer is exclusive. Even if m4 has been pressed before 
+-- and the contents of the global buffer are currently "b" (or multiple "b"s), 
+-- they will be overridden with a single "a".
 k.m3 = { type ="keybuffer", "a", exclusive = true }
 
 -- This buffer is non-exclusive, if m3 was pressed before 
