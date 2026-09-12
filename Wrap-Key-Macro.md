@@ -11,7 +11,8 @@ This is an advanced macro which enables you to wrap one or more key presses *aro
 k.m3 = { type="wrapkey", "lshift"  }
 
 -- A string macro simply outputting "hello".
--- If m3 is pressed first it will output "HELLO" as the left shift key remains pressed for the duration of the output, it is then released.
+-- If m3 is pressed first it will output "HELLO" as the left shift key remains pressed 
+-- for the duration of the output, it is then released.
 k.m4 = "hello"
 
 ```
@@ -62,10 +63,12 @@ Normally, the Wrap Key is pressed *together* with the next output, but in `direc
 
 ```lua
 
--- A normal wrap key of "shift". The button will only be pressed when another output is triggered (here "x" from m5).
+-- A normal wrap key of "shift". The button will only be pressed when another output is triggered 
+-- (here "x" from m5).
 k.m3 = { type = "wrapkey", "~" }
 
--- A "direct" wrap key, which presses shift immediately and then waits until the end of another output to release it.
+-- A "direct" wrap key, which presses shift immediately and 
+-- then waits until the end of another output to release it.
 k.m4 = { type = "wrapkey", "~", direct = true }
 
 -- A normal macro which can be wrapped by m4 and m5.
@@ -129,7 +132,8 @@ k.m3 = { type = "wrapkey", "*", exclusive = false }
 k.m4 = { type = "wrapkey", "~", exclusive = false }
 
 -- By pressing both m3 and m4 before m5 you can output ctrl + shift + s.
--- In the default exclusive mode the last pressed wrapper would have overwritten the one saved before,so only wrapping with ctrl OR shift would have been possible. 
+-- In the default exclusive mode the last pressed wrapper would have overwritten 
+-- the one saved before,so only wrapping with ctrl OR shift would have been possible. 
 k.m5 = "s"
 
 ```
