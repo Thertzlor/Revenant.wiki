@@ -2,7 +2,7 @@ Executing arbitrarily complex mouse movements or altering the function of your m
 This page will walk you through all you need to know.
 
 # Basics
-By default functionality involving monitor coordinates such as [area restrictions](./Macro-Overview.md#area) or mouse movement macros will target your current main monitor. Since lua internally uses normalized coordinates, pixel based measurements require the monitor's resolution to be defined.  
+By default functionality involving monitor coordinates such as [area restrictions](./Macro-Overview#area) or mouse movement macros will target your current main monitor. Since lua internally uses normalized coordinates, pixel based measurements require the monitor's resolution to be defined.  
 The default Revenant configuration assumes a standard 1080x1920 monitor, if you are running a different resolution you can define it like this:
 
 ```lua
