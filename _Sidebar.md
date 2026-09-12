@@ -5,6 +5,6 @@
 * [Key Output](./Key-Output)
 ## Advanced Guides
 * [(Multi) Monitor Configuration](./Monitor-Configuration)
-* [Advanced lua Integration](./Advanced-lua-Integration)
 * [Condition Syntax](./Condition-Syntax)
+* [Advanced lua Integration](./Advanced-lua-Integration)
 ## Macros:
