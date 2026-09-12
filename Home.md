@@ -1,6 +1,18 @@
 ## Welcome to the Revenant wiki!
 
+Your journey to unlock the true potential of your mouse/keyboard/G13 controller starts here.
 
+## General Concepts:
+* [Macro Overview](./Macro-Overview)
+* [Profile Overview](./Profile-Overview)
+* [Options Documentation](./Options-Documentation)
+* [Key Output](./Key-Output)
+## Advanced Guides:
+* [(Multi) Monitor Configuration](./Monitor-Configuration)
+* [Condition Syntax](./Condition-Syntax)
+* [Advanced lua Integration](./Advanced-lua-Integration)
+
+## Macros:
 * **Basic Input Macros**  
    Several ways to trigger keys on the keyboard or type out strings.
    * `key`, `k`: [Basic Key or String Input](./Key-Macro)
