@@ -93,7 +93,8 @@ Only the *result* of the resolved Instance is actually processed, and via the [s
 
 ```lua
 
--- This macro should normally throw an error because "_val" is not a valid value for the "loop" option which expects a number.
+-- This macro should normally throw an error because "_val" is not 
+-- a valid value for the "loop" option which expects a number.
 -- However, as it is designated as a template it isn't checked.
 k.m3 = { type = "sequence", "test", 300 , name = "example_macro", template = true, loop = "_val" } 
 
