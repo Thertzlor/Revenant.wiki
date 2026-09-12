@@ -91,7 +91,7 @@ This behavior is activated by the [offsetMovementLag](./Options-Documentation#of
 However, it still takes Revenant some time do determine what exact adjustment is necessary, so the first mouse movement after the profile is loaded may be slow for about half a second until the correct offset factor is determined.  
 This effect can be avoided with the [defaultLagFactor](../Options-Documentation#defaultlagfactor) profile option, which makes Revenant assume some default amount of lag when the profile is loaded that will then be refined by the lag offset logic.
 
-To find a good `defaultLagFactor` value (which may be different for different computers), it is recommended to execute the [Revenant Debug Profile](../start/debug_profile.lua) which has a movement macro that continuously logs the calculated lag offset to the console. Once this value has stabilized, it should be set as your `defaultLagFactor` in your configuration.
+To find a good `defaultLagFactor` value (which may be different for different computers), it is recommended to execute the [Revenant Debug Profile](https://github.com/Thertzlor/Revenant/blob/main/start/debug_profile.lua) which has a movement macro that continuously logs the calculated lag offset to the console. Once this value has stabilized, it should be set as your `defaultLagFactor` in your configuration.
 
 [^1]: Adjustment works for example by moving 4 steps every 4ms, so windows has time to execute the movement. This has no bearing on the perceived smoothness of the movement because such intervals are still much faster than standard monitor refresh rates.
 
