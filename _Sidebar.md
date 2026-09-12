@@ -1,5 +1,7 @@
 ## General Concepts:
 * [Macro Overview](./Macro-Overview)
-* [Key Output](./Key-Output)
+* [Profile Overview](./Profile-Overview)
+* [Options Documentation](./Options-Documentation)
+* [Key Outputs](./Key-Output)
 
 ## Macros:
