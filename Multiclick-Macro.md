@@ -59,7 +59,9 @@ valid time modes are:
 * **`"absolute"`** = **All** presses need to happen within a single interval of the timing value. 
 ```lua
 
--- after pressing the button once ('a') you have 300ms to press it another time ('b'), and then another 300ms after the second press for the third ('c'), so 600ms in total for three presses.
+-- after pressing the button once ('a') you have 300ms to press it another time ('b'), 
+-- and then another 300ms after the second press for the third ('c'), 
+-- so 600ms in total for three presses.
 k.m3 = { type="multiclick", "a","b","c", timeMode="relative", timer=300 }
 
 -- In order to output "f" you have to press this button 3 times within 300ms.
