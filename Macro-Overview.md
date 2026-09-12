@@ -2,62 +2,62 @@ Macros are the central building block of any mouse profile. They can do anything
 This page serves as an introduction to all built-in macro types, as well the common settings shared between all kinds of macros.
 # Bindings and types
 The type of a Macro is set via the `type` property, or its shorthand `t`.  
-If no type is provided or the macro is provided as a simple string it will be automatically interpreted as a [Key Macro]()
+If no type is provided or the macro is provided as a simple string it will be automatically interpreted as a [Key Macro](./Key-Macro)
 
 * **Basic Input Macros**  
    Several ways to trigger keys on the keyboard or type out strings.
-   * `key`, `k`: [Basic Key or String Input]()
-   * `keyup`, `u`: [Key Up]()
-   * `keydown`, `d`: [Key Down]()
-   * `keytoggle`, `kt`: [Key Toggle]()
+   * `key`, `k`: [Basic Key or String Input](./Key-Macro)
+   * `keyup`, `u`: [Key Up](./Key-Macro#key-up)
+   * `keydown`, `d`: [Key Down](https://github.com/Thertzlor/wiki/Revenant/Key-Macro#key-down)
+   * `keytoggle`, `kt`: [Key Toggle](./Key-Macro#key-toggle)
 
 * **Multi Macros**  
    These macros present ways to manage multiple macros on a single key. Playing them sequentially, cycling between them or even triggering multiple macros at the same time.
-   * `sequence`, `s`: [Sequence of Macros]()
-   * `cycle`, `c`: [Cycle of Macros]()
-   * `group`, `g`: [Group of Macros]()
+   * `sequence`, `s`: [Sequence of Macros](./Sequence-Macro)
+   * `cycle`, `c`: [Cycle of Macros](./Cycle-Macro)
+   * `group`, `g`: [Group of Macros](./Group-Macro)
 
 * **Timing Macros**  
    Switch between key functionality based on the timing of consecutive key presses or holding a key for a certain duration.
-   * `multiclick`, `t`: [Multiclick Key]()
-   * `holdkey`, `h`: [Hold Timer Key]()
+   * `multiclick`, `t`: [Multiclick Key](./Multiclick-Macro)
+   * `holdkey`, `h`: [Hold Timer Key](./Hold-Key-Macro)
 
 * **Mouse Functionality Macros**  
    Macros which set mouse properties instead of reacting to them.
-   * `mouseposition`, `p`: [Mouse Position / Movement]()
-   * `mousewheel`, `w`: [Mouse Wheel Control]()
+   * `mouseposition`, `p`: [Mouse Position / Movement](./Mouse-Position-Macro)
+   * `mousewheel`, `w`: [Mouse Wheel Control](./Mouse-Wheel-Macro)
 
 * **Logitech Functionality Macros**  
    Functionality that is normally configured via LGS.
-   * `mode`, `m`: [LGS Mode Select]()
-   * `backlight`, `b`: [Device Backlight Color]()
-   * `setdpi`, `dpi`: [Mouse DPI Modifier]()
-   * `externalmacro`, `e`: [LGS Macro Execution]()
+   * `mode`, `m`: [LGS Mode Select](./Mode-Change-Macro)
+   * `backlight`, `b`: [Device Backlight Color](./Backlight-Macro)
+   * `setdpi`, `dpi`: [Mouse DPI Modifier](./DPI-Macro)
+   * `externalmacro`, `e`: [LGS Macro Execution](./External-Macro)
 
 * **LCD Integration Macros**  
    LCD output for some Logitech Keyboards or the LGS LCD Emulator.  
    *[To activate the LCD Emulator shift + ctrl + right click on the LGS tray icon, until the option appears then in the window select `Tools -> Color -> Start`.]*
-   * `log`, `o`: ['LCD Message']()
-   * `documentation`, `doc`: [LCD Profile Documentation]()
-   * `page`, `pg`: [LCD Page Navigation]()
+   * `log`, `o`: [LCD Message Log Macro](./Log-Macro)
+   * `documentation`, `doc`: [LCD Profile Documentation](./Documentation-Macro)
+   * `page`, `pg`: [LCD Page Navigation](./Pagination-Macro)
 
 * **Control Macros**  
    Control currently running macros or set cycle properties.
-   * `macrocontrol`, `mc`: [Continuous Macro Control]()
-   * `cyclecontrol`, `cc`: [Cycle Macro Control]()
+   * `macrocontrol`, `mc`: [Continuous Macro Control](./Control-Macro#continuous-macro-control)
+   * `cyclecontrol`, `cc`: [Cycle Macro Control](./Control-Macro.md#cycle-macro-control)
 
 * **Input Modifier Macros**  
-   Macros for modifying the behavior of the *following* key inputs.
-   * `bufferkey`, `kb`: [Key Buffer]()
-   * `wrapkey`, `kw`: [Key Wrap]()
+   Macros for modifying the behavior of *other* key inputs.
+   * `bufferkey`, `kb`: [Key Buffer](./Key-Buffer-Macro)
+   * `wrapkey`, `kw`: [Key Wrap](./Wrap-Key-Macro)
 
 * **Meta Macros**  
    Macros that reference other macros or modify the Revenant environment.
-   * `link`, `l`: [Link to Macro]()
-   * `instance`, `i`: [New Instance of Macro]()
-   * `flag`, `f`: [Set Flag]()
-   * `func`, `fn`: [Lua Function Call]()
-   * `alterhistory`, `ah`: [Alter Button History]()
+   * `link`, `l`: [Link to Macro](./Link-Macro)
+   * `instance`, `i`: [New Instance of Macro](./Instance-Macro)
+   * `flag`, `f`: [Set Flag](./Flag-Macro)
+   * `func`, `fn`: [Lua Function Call](./Function-Macro)
+   * `alterhistory`, `w`: [Alter Button History](./Alter-History-Macro)
 
 # Syntax Notation
 Throughout this documentation the syntax of a macro is shown in the following notation, demonstrated here with the `group` and `macrocontrol` macros:
@@ -89,7 +89,7 @@ You can set the value to `0` to designate a macro that will explicitly run in *e
 If you have named modes in your configuration, their names and numerical index can be used interchangeably.
 
 By default Revenant assumes 3 modes per device just like LGS which also includes triggering the native LGS mode change for backlight and UI feedback.  
-It's possible to alter this behavior, add or remove modes or just generally decouple the Revenant modes from the LGS modes, details can be found in the [Mode Handling]() Section of the Mode change Macro Documentation.  
+It's possible to alter this behavior, add or remove modes or just generally decouple the Revenant modes from the LGS modes, details can be found in the [Functionality](./Mode-Change-Macro.md#functionality) Section of the Mode change Macro Documentation.  
 
 The `mode` option also supports testing for a list of different modes as well as negated mode checks (by prefixing the mode number or name with a minus).  
 ```lua
@@ -149,7 +149,7 @@ k.m4 = { "y", mkey = "lsla" }
 k.m5 = { "z", mkey = "no" }
 
 ```
-By default, even if the correct modifiers are pressed macros will not trigger if any additional modifier key is also active. To change this behavior see the [strictModifiers Option]().  
+By default, even if the correct modifiers are pressed macros will not trigger if any additional modifier key is also active. To change this behavior see the [strictModifiers Option](./Options-Documentation#strictmodifiers).  
 
 ---
 ## gshift
@@ -161,7 +161,7 @@ This setting defines in which G-shift state a given macro should play. Valid val
 * **1** means that the macro only plays when g-shift is active
 * **2** means that the macro plays in either g-shift state
 
-Note that you do not bind your g-shift key itself as a macro, but in the configuration with the [mouseShiftKey](), [keyboardShiftKey]() or [lhcShiftKey]() options.  
+Note that you do not bind your g-shift key itself as a macro, but in the configuration with the [mouseShiftKey, keyboardShiftKey or lhcShiftKey](./Options-Documentation#mouseshiftkey--keyboardshiftkey--lhcshiftkey) options.  
 For devices with a "canonical" G-shift button (which I believe is only the G600) no manual configuration is needed unless you specifically want to change the button to another.  
 If a button serves as a G-shift button, it cannot be used to trigger any other macros.
 ```lua
@@ -173,7 +173,7 @@ k.m3 = { {"a",gshift=0}, {"b", gshift=1} }
 k.m4 = {"c", gshift=2}
 
 ```
-You can set the default `gshift` behavior for all macros that don't have this option explicitly set with the [defaultShift]() option.
+You can set the default `gshift` behavior for all macros that don't have this option explicitly set with the [defaultShift](./Options-Documentation#defaultshift) option.
 
 ---
 ## direction
@@ -187,7 +187,7 @@ k.m3 = { "x" , direction = "up" }
 
 ```
 Depending on the macro type triggering only on key release might change the behavior of the macro. For example normally the normal key macro waits until the next time its button is released before releasing a key, but when triggered with the 'up' direction will simply press and release the key(s) immediately.  
-Most macros which normally only trigger once on key-down (sequences, mode changes, etc) remain unchanged but functionality that *requires* a key to be held down such as [Hold Keys]() won't function with only the "up" trigger.
+Most macros which normally only trigger once on key-down (sequences, mode changes, etc) remain unchanged but functionality that *requires* a key to be held down such as [Hold Keys](./Hold-Key-Macro) won't function with only the "up" trigger.
 
 --- 
 ## name
@@ -217,7 +217,7 @@ k.m4 = { type="macrocontrol","m5", "toggle" }
 ## area
 
 The `area` option restricts a macro to triggering only while the cursor is inside a defined area of the screen.  
-In order for area definitions (especially ones defined in pixel values) to work correctly it's important to configure your [Monitor Settings]().
+In order for area definitions (especially ones defined in pixel values) to work correctly it's important to configure your [Monitor Settings](./Monitor-Configuration).
 
 An area definition has the following syntax:
 > `{ <width> [,<height>] [, o/offset={ <left> [,<top>] }|<size>, exclude=<boolean>, screen=<number>] }`
@@ -270,7 +270,7 @@ k.m7 = { "e", area = { 500, 1000, offset = {-400, "-10%"} } }
 * shorthand: `c`
 
 Conditions are an advanced utility to control macro execution based on the current state of the profile context such as currently or previously pressed mouse keys, currently executing macros or triggered flags (and more).  
-The condition option has its own specific syntax, allowing conditions to be grouped and nested with arbitrary depth. For details see: [Condition Syntax](./Condition_syntax.md).
+The condition option has its own specific syntax, allowing conditions to be grouped and nested with arbitrary depth. For details see: [Condition Syntax](./Condition_syntax).
 ```lua
 
 -- Toggles the 'test' flag on and off but only if mouse 3 (middle mouse button) is currently pressed.
@@ -302,7 +302,7 @@ k.m3 = {
 
 ```
 >[!NOTE]
-If you use the [Link Macro]() the `blocking` option of the linked to macro will be ignored since it does not originate in the same event context; To reactivate you have to set the option on the link directly.
+If you use the [Link Macro](./Link-Macro) the `blocking` option of the linked to macro will be ignored since it does not originate in the same event context; To reactivate you have to set the option on the link directly.
 
 The [priority](#priority) option can be used for explicitly declaring the macro execution order to to better control which macros block each other.
 
@@ -313,7 +313,7 @@ The [priority](#priority) option can be used for explicitly declaring the macro 
 Documentation can be assigned to a macro for use in the Documentation Mode which will display information about button functionality on your LCD screen or LCD emulator.
 
 By default a macro will export a human readable summary of its name and functionality for Documentation mode but the `documentation` option overrides this export. However, if the documentation text is prepended with a `+`, the macro will export the generated summary *in addition* to the text content.  
-For more details see [Documentation Mode]().
+For more details see [Documentation Mode](./Documentation-Macro#functionality-of-the-documentation-mode).
 ```lua
 
 -- This macro outputs the content of its 'documentation' property in documentation mode
@@ -364,9 +364,9 @@ k.m3={ 1 type = "mode" process = function(arg,opts) return {arg[1] * 2}, opts en
 ```
 ---
 ## template
-The `template` option is a boolean value that designates a macro as accessible only once instantiated via an [Instance Macro](./Macros/_Instance_Macro.md).  
+The `template` option is a boolean value that designates a macro as accessible only once instantiated via an [Instance Macro](./Instance-Macro).  
 Template macros cannot be executed directly and the contents of their commands and options are not linted or processed, allowing them to even contain invalid definitions (but they still have to be valid lua syntax).  
-Allowing invalid template macros is done for the purpose of the `update` and `substitute` functionality of instance macros to "fill in" parts of the template at which point it will be parsed as a valid macro. For details see the [Instance Macro]() documentation
+Allowing invalid template macros is done for the purpose of the `update` and `substitute` functionality of instance macros to "fill in" parts of the template at which point it will be parsed as a valid macro. For details see the [Instance Macro](./Instance-Macro) documentation
 ```lua
 
 -- Nothing happens when this button is pressed because the macro is a template.
@@ -442,14 +442,14 @@ k.m5 = {"a", inject = {"press_x","press_y"}}
 ---
 ## historyTimeout
 Option to set the time out value for button combination on a per-macro level.  
-For more information see the documentation for the global [historyTimeout](./_Options_Documentation.md#historytimeout) setting.
+For more information see the documentation for the global [historyTimeout](./Options-Documentation#historytimeout) setting.
 
 # Asynchronous Execution Options
-A number of macros are capable of running asynchronously. This includes the [Sequence Macro](), the [Mouse Position Macro]() and the [Function Macro]() in async mode.  
+A number of macros are capable of running asynchronously. This includes the [Sequence Macro](./Sequence-Macro), the [Mouse Position Macro](./Mouse-Position-Macro) and the [Function Macro](./Function-Macro) in async mode.  
 This means that these macros can execute their logic while other key events can still be processed, allowing multiple of such asynchronous macro to operate at the same time, which is accomplished using polling and coroutines.  
 
 Asynchronous macros have a number of additional Macro Options that govern how their coroutines behave.  
-For the sake of simplicity we will demonstrate these options mainly with the [Sequence Macro]().
+For the sake of simplicity we will demonstrate these options mainly with the [Sequence Macro](./Sequence-Macro).
 
 ## play
 * shorthand: `p`
@@ -515,7 +515,7 @@ k.m6 = { type="sequence", "1","2","3","4","5", loop=-1, stack=3 }
 
 If set to `true` pressing any other button will cause the macro's execution to stop. When set to `false` the macro keeps playing even while other macros execute.  
 
-The default value of this option is set according to the [fragileThreads]() option, with the exception of async function macros which are never fragile unless the option is explicitly set on the macro directly.
+The default value of this option is set according to the [fragileThreads](./Options-Documentation#fragilethreads) option, with the exception of async function macros which are never fragile unless the option is explicitly set on the macro directly.
 
 This option has no effect for sequence macros that are nested within another sequence.
 
@@ -544,7 +544,7 @@ This option is similar to the [fragile](#fragile) option but only defines intera
 
 This option has no effect for sequence macros that are nested within another sequence.
 
-The default value of this option can be set globally via the [defaultThreadInterrupt]() configuration.
+The default value of this option can be set globally via the [defaultThreadInterrupt](./Options-Documentation#defaultthreadinterrupt) configuration.
 
 If another async macro has its `fragile` option set to `true` either explicitly or through to the global default, setting this option to `false` or `"exclusivePause"` will **not** prevent it from being cancelled.
 ```lua
