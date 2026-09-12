@@ -36,15 +36,18 @@ If there is more than one key in the buffer (such as `"abc"` or `"aaa"` if a sin
 k.m3 = "x"
 
 -- A single key buffer. 
--- If m4 is pressed once, followed by m3, "a" and "x" are pressed together, once m3 is released both "a" and "x" are released as well. 
+-- If m4 is pressed once, followed by m3, "a" and "x" are pressed together, 
+-- once m3 is released both "a" and "x" are released as well. 
 k.m4 = { type="keybuffer", "a" }
 
 -- A multi key buffer.
--- If m5 is pressed, followed by m3 "bc" is typed out immediately, then "x" is pressed. Like before, "x" is released together with the m3 button.
+-- If m5 is pressed, followed by m3 "bc" is typed out immediately, then "x" is pressed. 
+-- Like before, "x" is released together with the m3 button.
 k.m5 = { type="keybuffer", "bc" }
 
 -- A single character consisting of multiple keys.
--- If m6 is pressed, followed by m3, "shift+d" is pressed AND released immediately, then "x" is pressed, releasing when the m3 button is also released.
+-- If m6 is pressed, followed by m3, "shift+d" is pressed AND released immediately, 
+-- then "x" is pressed, releasing when the m3 button is also released.
 k.m6 = { type="keybuffer", "D" }
 
 ```
@@ -111,7 +114,8 @@ k.m5 = {
    -- Pressing this key with g-shift active will add "c" to the buffer of this specific key.
    { type="keybuffer", "c" , scope="key", gshift = 1 },
    -- Pressing this key without g-shift, after having it pressed with g-shift first will output "cx".
-   -- This is the only macro that the above key buffer can apply to, but the contents of m3 and m4 may also be prepended.
+   -- This is the only macro that the above key buffer can apply to, 
+    -- but the contents of m3 and m4 may also be prepended.
    { "x", gshift=0 }
 }
 
@@ -120,7 +124,8 @@ k.m5 = {
 k.m6 = "e"
 
 -- Assigning the letter "f" to the first g-key of the Keyboard.
--- Out of all keybuffer macros in this example only the globally scoped macro on m3 can prepend its contents before this output.
+-- Out of all keybuffer macros in this example only the globally scoped macro on m3 
+-- can prepend its contents before this output.
 k.k1 = "f"
 
 ```
@@ -140,7 +145,9 @@ k.m5 = {
    
    -- An empty string, to which the buffer is prepended without adding anything.
    -- This output only happens when the g-shift key is not pressed.
-   -- Note that due to the specificity rules the output will be always "abc", when all three key buffers have been applied once, regardless of the order in which the buttons have been pressed. 
+   -- Note that due to the specificity rules the output will be always "abc", 
+   -- when all three key buffers have been applied once, regardless of the order in 
+   -- which the buttons have been pressed. 
    { type="key", "", g=0 }
 }
 
@@ -154,7 +161,8 @@ If this option is set to `true`, its value will override and replace any existin
 -- This buffer is exclusive. Even if m4 has been pressed before and the contents of the global buffer are currently "b" (or multiple "b"s), they will be overridden with a single "a".
 k.m3 = { type ="keybuffer", "a", exclusive = true }
 
--- This buffer is non-exclusive, if m3 was pressed before its content will simply be appended to the buffer.
+-- This buffer is non-exclusive, if m3 was pressed before 
+-- its content will simply be appended to the buffer.
 k.m4 = { type ="keybuffer", "b" }
 
 ```
