@@ -66,4 +66,4 @@ Your journey to unlock the true potential of your mouse/keyboard/G13 controller 
    * `instance`, `i`: [New Instance of Macro](./Instance-Macro)
    * `flag`, `f`: [Set Flag](./Flag-Macro)
    * `func`, `fn`: [Lua Function Call](./Function-Macro)
-   * `alterhistory`, `w`: [Alter Button History](./Alter-History-Macro)
+   * `alterhistory`, `ah`: [Alter Button History](./Alter-History-Macro)
