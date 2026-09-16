@@ -387,6 +387,10 @@ A list of macro names that can't be inherited by other macros
 Log each key event that Revenant receives
 * *default value: **false***
 
+## debugOutput
+Send any output that is logged to the LGS console (event logs, setup info, log macro messages) as a windows debug message as well. These can be read with a debug viewer app of your choice, one less reason to open LGS.
+* *default value: **false***
+
 ## logMemory
 Append a section showing the current memory usage to each event log entry
 * *default value: **false***
