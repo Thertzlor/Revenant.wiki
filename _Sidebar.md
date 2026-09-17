@@ -3,6 +3,7 @@
 * [Profile Overview](./Profile-Overview)
 * [Options Documentation](./Options-Documentation)
 * [Key Output](./Key-Output)
+* [Supported Devices](/.Supported-Devices)
 ## Advanced Guides
 * [(Multi) Monitor Configuration](./Monitor-Configuration)
 * [Condition Syntax](./Condition-Syntax)
