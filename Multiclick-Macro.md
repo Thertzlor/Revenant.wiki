@@ -84,3 +84,22 @@ k.m3 = { type="multiclick", "a","b","c", triggerMode="normal" }
 k.m4 = { type="multiclick", "a","b","c", triggerMode="stack" }
 
 ```
+
+## cyclical
+With this option set, multi-clicking more often than the macro has positions causes the selected macro to cycle back to the start.
+
+
+* Default value: **`false`**
+```lua
+
+--- With the default behavior single click presses "a", double click "b"
+--- Triple clicks, quadruple clicks, will trigger "b" immediately after the second click
+--- and the third outputs are registered as a separate sequence, so we get multiple outputs.
+k.m3 = { type="multiclick", "a","b" }
+
+--- With a cyclical multiclick macro you can simply keep clicking.
+--- 1 click is "a", 2 clicks, "b", 3 clicks "a" again, 4 clicks "b" again and so on.
+--- Only a single value is output per click sequence.
+k.m4 = { type="multiclick", "a","b", cyclical=true }
+
+```
