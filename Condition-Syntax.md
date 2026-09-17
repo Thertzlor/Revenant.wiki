@@ -83,7 +83,7 @@ k.m7 = {"c", condition = "^m3-##"}
 When you set more than one condition on a macro you can use the `logic` option to define how the different conditions should be evaluated.  
 By default the conditions are evaluated in `and` mode, so all conditions have to be true.
 
-The `logic` option accepts the following evaluation modes (however `and`/`or` should be sufficient for most use cases):
+The `logic` option accepts the following evaluation modes based on your favorite [logic gates](https://en.wikipedia.org/wiki/Logic_gate) (however `and`/`or` should be sufficient for most use cases):
 
 * `and`: True if all conditions in the list to evaluate to `true`.
 * `or`: True if least one condition evaluates to `true`.
