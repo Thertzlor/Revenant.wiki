@@ -87,14 +87,18 @@ The `logic` option accepts the following evaluation modes (however `and`/`or` sh
 
 * `and`: True if all conditions in the list to evaluate to `true`.
 * `or`: True if least one condition evaluates to `true`.
-* `xor`: True if at least one condition has evaluates to `true` but not *all* of them do.
-* `xnor`: True if *all* conditions evaluate to `true` or *all* conditions evaluate to `false`.
-* `nand`: True if all conditions do *not* evaluate to `true`.
+* `not`: Inverts a single condition, always returns `false` when applied to two conditions or more because inverters only take one input (use one of the modes below instead)
+* `xor`: True if *one* condition has evaluates to `true` but not *both* of them do. With more than two conditions, returns `true` if an odd number of conditions are `true`.
+* `xnor`: True if *both* conditions evaluate to `true` or *both* conditions evaluate to `false`, with more than two conditions, `true` if an even number of conditions are `true`.
+* `nand`: True if *not* all conditions evaluate to `true`.
 * `nor`: True if no condition evaluates to `true`.
 ```lua
 
--- "a" can be pressed if either key 4 or 5 is pressed down.
+-- "a" will be pressed if either key 4 or 5 is pressed down.
 k.m3 = {"a", condition = {4,5, logic ="or"} }
+
+-- "b" will be pressed if either both key 4 and 5 are pressed down or neither of them are.
+k.m6 = {"b", condition = {4,5, logic ="xnor"} }
 
 ```
 # Grouping and Nesting
