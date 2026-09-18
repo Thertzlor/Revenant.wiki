@@ -17,6 +17,8 @@ The following types of condition checks are available:
 * **`"~name"`**: sequence "name" not running
 * **`".name"`**: "name" in rv.flags is set to true
 * **`"*name"`**: "name" in rv.flags is not set to true
+* **`<function>`**: For advanced uses you can pass a lua function to the condition, which will be executed for every check. 
+The function does not receive parameters and should return a boolean value.
 
 Note that the button checks do not care about macro executions on buttons, only if it was pressed at all.  
 For example if you press mouse button named m3 and its macro does not execute because its condition was not met the condition "button m3 was last pressed" or `^m3` will be met for the next button's check.
