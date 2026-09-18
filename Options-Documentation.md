@@ -219,6 +219,13 @@ Determines if starting a continuous macro cancels other playing continuous macro
 This is the global setting for the [interrupts](./Macro-Overview#interrupts) macro option, see its documentation for details and examples.
 * *default value: **true***
 
+## detectPausedSequences
+Determine if [key conditions](./Condition-Syntax) for detecting sequences (`":seq"` or `"~seq"`) detect sequences that are currently paused but not terminated as running or not.  
+For example If `detectPausedSequences` is set to true and a sequence named "repeat_action" is currently paused, the condition ":repeat_action" on another macro will still return `true`.  
+This option is not activated by default since, intuitively, paused sequences are not "running".
+
+* *default value: **false***
+
 ## reverseRelativeAxis 
 Reverse the Y axis of relative movement in [Mouse Position Macros](./Mouse-Position-Macro), so that 400px means 400px upwards and "-10%" means 10% down.
 * *default value: **true***
