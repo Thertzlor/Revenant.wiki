@@ -44,14 +44,14 @@ k.m3 =  "/u/d\n/i"
 -- long, expanded notation
 k.m4 = { {t="k","up"},{t="k","down"},{t="k","enter"},{t="k","insert"} ,type="sequence"}
 ```
-
+As you can see this enables a lot of very concise single string bindings for complex actions and is certainly faster than recording multi-key macros with LGS itself.
 ## Standard escape sequences
 
 * **`\t`** = Tab
 * **`\n`,`\r`** = Enter
 
 ## Additional escape sequences
-The following special escape sequences are provided, note that those are escaped with forward slashes:
+The following special escape sequences are provided by Revenant, note that these are escaped with forward slashes:
 
 ### Mouse Actions
 * **`/1` - `/5`** : The numbers 1 through 5 escaped with a forward slash stand for the mouse buttons 1 through 5; Left, Right, Middle, Forward and Back.
