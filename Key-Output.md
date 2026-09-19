@@ -42,7 +42,7 @@ For example if we want to input the key sequence `up-down-enter-insert`, we can 
 -- Short version using escape sequences
 k.m3 =  "/u/d\n/i"
 -- long, expanded notation
-k.m4 = { {"up",t="k"},{"down",t="k"},{"enter",t="k"},{"insert",t="k"} ,type="sequence"}
+k.m4 = { {t="k","up"},{t="k","down"},{t="k","enter"},{t="k","insert"} ,type="sequence"}
 ```
 
 ## Standard escape sequences
