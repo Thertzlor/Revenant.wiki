@@ -1,6 +1,20 @@
 In the end, every mouse profile comes down to pressing keyboard keys. Sometimes we want to press a specific key, sometimes we want to type out a string made out of multiple key presses. Here we will go over how strings and key names are processed.
 
-In general Revenant should be able to produce any character on the keyboard, plus uppercase letters and on a German keyboard accented letters like `ò`, `Á` and so on.  
+In general Revenant is able to produce any character on the keyboard, plus uppercase letters.  
+
+On US keyboards the list of regular printable non-whitespace characters is this:
+```
+1234567890abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_+{}:"<>?`-=[]\;',.!@$%^&()*#~|`
+```
+British keyboards also get the £ symbol:
+```
+1234567890abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_+{}:"<>?`-=[]\;',.!@$£%^&()*#~|`
+```
+German (QWERTZ) keyboards can produce even more symbols and accented characters
+```
+1234567890abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ°?!$%;+-:_><,.='´^`äöüÄÖÜ²³{}[]\@§€()=áàâÁÀÂéèêÉÈÊíìîÍÌÎóòôÓÒÔúùûÚÙÛß*#~|
+```
+
 If you want to know the exact keys supported, you can look through the key-map files for each of the currently included locales which are are [en-US](https://github.com/Thertzlor/Revenant/blob/main/configs/keyboard_en-US.lua), [en-GB](https://github.com/Thertzlor/Revenant/blob/main/configs/keyboard_en-GB.lua) and [de-DE](https://github.com/Thertzlor/Revenant/blob/main/configs/keyboard_de-DE.lua), more perhaps coming later.
 
 Extended unicode characters are not yet supported as characters need to be able to be produced by the keyboard and unicode input is rather inconsistent.
