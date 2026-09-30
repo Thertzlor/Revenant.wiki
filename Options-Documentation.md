@@ -98,13 +98,12 @@ If true, modifier key checks are exhaustive, for example a macro that needs the 
 ## primaryButtons
 Enable binding to mouse buttons 1 and 2. 
 >[!CAUTION]
-This functionality is unstable and not recommended due to LGS limitations. You basically need to sabotage your profile to make it work at all. 
+This functionality is unstable and not recommended due to LGS limitations. Getting it to work correctly involves un-binding and re-binding left and right click in the GUI so that lua actually receives the events.
 * *default value: **false***
 
 ## useHIDKeys
-uses the PressHidKey and ReleaseHidKey functions instead of the normal PressKey and ReleaseKey functions.
->[!CAUTION]
-This functionality is still experimental and unstable. the `*HidKey` functions are undocumented and I'm still trying to figure out how exactly they work and what they map to.
+Uses the PressHidKey and ReleaseHidKey functions instead of the normal PressKey and ReleaseKey functions.
+Maybe try this if a program refuses to recognize normal key output.
 * *default value: **false***
 
 # General Profile Configuration
