@@ -112,3 +112,18 @@ k.m5 = { type="cyclecontrol", "cyc", -2, relative=true }
 k.m6 = { type="cyclecontrol", "cyc", {0,2}, relative=true }
 
 ```
+# Timeout Behavior
+When the [timeout option](./Macro-Overview#timeout) is set on a control macro, the action on the macro become temporary fpr the duration of the timeout.  
+The timeout option has no effect on cycle control macros or control macros with the control type `"cancel"`  
+The timeout action of a control macro is cancelled if another control macro accesses the same macro in the meantime.  
+```lua
+--- Prints "a","b","c" with 500ms breaks, looping forever
+k.m3 = { type = "sequence", "abc", actionDelay = 500 , loop = -1 , name = "loopy" } 
+
+--- Pauses "loopy" for five seconds, then resumes it again.
+k.m6 = { type = "macrocontrol", "loopy", "pause", timeout = 5000 }
+
+--- Resumes "loopy" for 5 seconds, then pauses it again.
+k.m7 = { type = "macrocontrol", "loopy", "resume", timeout = 5000 }
+
+```
