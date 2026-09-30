@@ -12,6 +12,11 @@ See: [Supported Devices](./Supported-Devices)
 The Layout of your keyboard, used to determine how to resolve key names. currently supported are "de-DE", "en-US" and "en-GB"
 * *default value: **"en-US"***
 
+## preferCtrlAlt
+If this optionm is set to `true`, symbols that would normally be typed using the AltGr key will be typed with left ctrl + left alt instead.  
+This option is useful for something that doesn't recognize tghe AltrGr key or has right alt assigned to some other function.
+* *default value: **false***
+  
 ## separateDeviceCycles
 Determines if button presses on one device can reset the state of cycle macros on another device if their [cancel](./Cycle-Macro#cancel) option is set to 1 or a negative value.
 
@@ -107,8 +112,13 @@ Maybe try this if a program refuses to recognize normal key output.
 * *default value: **false***
 
 # General Profile Configuration
+## minimumVersion
+Allows you to specify what version of Revenant the profile is designed for to prevent future compatibility issues when sharing profiles.  
+If in doubt, just use the Revenant version you're currently running.  
+When initializing, Revenant will log a warning when attempting to load a profile with a higher minimum version than itself (only major and minor versions are considered for this comparison).
+* *default value: **nil***
 ## defaultMode
-define in which mode macros will trigger by default. 1 for the first mode 2 for the second mode ... etc. Set to 0 to enable them in all modes. You can also provide an array of number to set a default trigger in multiple modes.
+Define in which mode macros will trigger by default. 1 for the first mode 2 for the second mode ... etc. Set to 0 to enable them in all modes. You can also provide an array of number to set a default trigger in multiple modes.
 * *default value: **1***
 
 ## modeReset
@@ -143,7 +153,6 @@ config.globalModes = {"mode_1","mode_2","mode_3"}
 config.globalModes = { {1,"#f00"}, { "mode_2", "#00ff00" }, "mode_3"}
 
 ```
-
 
 ## globalGShift
 Count G-shift on one device as G-shift for all other devices as well.
