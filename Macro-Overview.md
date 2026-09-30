@@ -380,6 +380,52 @@ k.m4 = { type="instance","example" }
 
 ```
 ---
+## delay
+Delay the exection of a macro by a set amount of time given in milliseconds.  
+Conditions such as mode, G-shift state and mouse location are evaluated at the time of the initial press and **not** the time of the delayed execution.
+
+The delay is applied to both key down and key up events and one macro can have several delayed executions queued up at once.
+
+```lua
+
+-- This button presses the "x" after one second.
+-- button release is also delayed, this means that releasing the button
+-- after 400ms will be registered one second later as well.
+k.m3 = { "x", delay= 1000 }
+
+```
+> [!Note]
+Delays are powerful tools but can increase the complexity of a profile a lot, especially when they are long. When working with delays, consider the possible effects of events triggering under different conditions than when the button has *actually* been pressed or what happens when several instances of the same macro end up running concurrently from differently delayed executions.
+---
+## timeout
+An option that allows the cancelling or deactivating macros after a set amount of time, given in milliseconds.  
+The effect of a timeout varies between macro types and are documented in detail on each macro's page:
+  - [Sequence Macros](./Sequence-Macro#timeout-behavior) and continous [Mouse Position Macros](./Mouse-Position-Macro#timeout-behavior) will cancel, even if their normal end point has not been reached (number of loops complete, final position).
+  - A [Flag Toggle Macro](./Flag-Macro#timeout-behavior) with a timeout will unset its flag when the timeout triggers without needing to be pressed again.
+  - [Mode Change Macros](./Mode-Change-Macro#timeout-behavior) will set the mouse mode back to its previous value on timeout.
+  - A [Key Macro](./Key-Macro#timeout-behavior) with a key-down function will release its keys when the timeout event triggers (even if the button is still held down).
+    - Key Macros with a key-up effect will press their keys down again.
+  - [Control Macros](./Control-Macro#timeout-behavior) also act as temporary versions of themselves when they have a timeout defined:
+    - `"pause"` control macros will resume their target macros again on timeout.
+    - `"resume"` control macros will pause their target macros again on timeout.
+    - `"toggle"` control macros will simply toggle again on timeout.
+    - `"cancel"` control macros are *unaffected*.
+  - [Key Buffer Macros](./Key-Buffer-Macro#timeout-behavior) will remove themselves from the buffer queue on timeout.
+  - [Documentation Macros](./Documentation-Macro#timeout-behavior) will deactivate documentation mode on timeout.
+  - All other macros are unaffected.
+
+```lua
+
+-- Pressing this button will set the flag "example_x"
+-- The timeout option causes the flag to be automatically unset after 1 second.
+k.m3 = { type="flag", "example_x", toggle=true, timeout=1000 }
+
+-- Even though this sequence is set to loop indefinitely, the timeout
+-- of 5000 will cause it to stop after 5 seconds.
+k.m4={ type="sequence", "a",500,"b",500,"c",500, loop= -1, timeout= 5000 }
+
+```
+---
 ## priority
 The `priority` option can be used to control the execution order of macros within a group.  
 In Profiles that heavily use custom groups or generally lots of shift and mode conditions you can easily end up with many macros on the same key. In the case of several of these macros triggering, the default execution order is the order in which they were parsed, which might not always be intuitive.  
