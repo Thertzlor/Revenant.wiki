@@ -181,3 +181,13 @@ Defaults to the main monitor for absolute movement and the current monitor for r
 k.m3 =  { type = "mouseposition", {"50%"}, screen=2}
 
 ```
+
+# Timeout Behavior
+When the [timeout option](./Macro-Overview#timeout) is set on a continous mouse position macro, the mouse movement will stop when the timeout triggers, even if the cursor has not reached its final position.
+```lua
+
+-- Move the mouse 200px to the right and 100px up in half a second.
+-- However, due to the timeout of 250ms the mouse will stop at around half-way through.
+k.m3 = { type = "mouseposition", {200,100}, duration=500, relative=true, timeout = 250 }
+
+```
