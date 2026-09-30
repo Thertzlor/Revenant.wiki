@@ -52,3 +52,20 @@ Instead, the flag stays set until the button is pressed another time.
 k.m4 = { type="flag", "test_flag", toggle=true }
 
 ```
+
+# Timeout Behavior
+When the [timeout option](./Macro-Overview#timeout) is set on a flag macro, the flag will only be set for the duration of the timeout.  
+However, a flag macro's timoout will be cancelled if another macro modifies the same flag in the meantime.
+```lua
+
+-- Pressing this button will set the flag "example_x"
+-- The timeout option causes the flag to be automatically unset after 1 second.
+k.m3 = { type="flag", "example_x", toggle=true, timeout=1000 }
+
+
+-- Toggling the same flag, but without a timeout.
+-- Pressing this key right after m3 will case m3's timeout NOT to trigger.
+k.m4 = { type="flag", "example_x", toggle=true}
+
+
+```
