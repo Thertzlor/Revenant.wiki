@@ -44,3 +44,6 @@ Should the LCD messages get cut off, you can adjust the [LCDLines](./Options_Doc
 
 # Options
 Besides the [General Macro Options](./Macro-Overview#general-macro-options), the Documentation Macro has no options of its own.
+
+# Timeout Behavior
+When the [timeout option](./Macro-Overview#timeout) is set on a Documentation Macro, documentation mode will simply be deactivated when the timeout triggers.
