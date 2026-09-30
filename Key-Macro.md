@@ -101,3 +101,32 @@ k.m3 = { type = "keyup", allKeys = true }
 # Timing Options
 Key macros that print a string are in essence miniature [Sequence Macros](./Sequence-Macro) which is why key macros can accept the same timing options as sequences and behave according to the [Timing Configurations set for the Profile](#timing-configurations).  
 A detailed description of these options can be found [here](./Sequence-Macro#timing-options).
+
+# Timeout Behavior
+When the [timeout option](./Macro-Overview#timeout) is set on a key macro, all keypresses are reversed when the timeout triggers.  
+On a regular key macro this also means that the key can be released while the button is still held down.  
+This does not apply to key *sequence* macros typing out a string.
+
+This example documents the timeout behavior of all key macro variants:
+```lua
+
+-- The "a" key is always released after 500 milliseconds, even if the button has not been released.
+-- Of course, releasing it earlier causes the timeout to have no effect.
+k.m3 = { type = "key", "a", timeout = 500 }
+
+-- The "b" key is released after 500ms
+k.m4 = { type = "keydown", "b", timeout = 500 }
+
+-- The "c" key is pressed back down after 500ms
+k.m5 = { type = "keyup", "c", timeout = 500 }
+
+-- The "d" key is released after 500ms.
+-- There is NO key down 500ms after the second press, we're not *that* silly.
+k.m6 = { type = "keytoggle", "d", timeout = 500 }
+
+-- The timeout option has no effect on string outputs.
+-- To create sequences that can be timed out, use Sequence Macros.
+k.m7 = { type = "key", "hello there!", timeout = 500 }
+
+```
+Additionally, key macro timeouts will only release/press a key if no other macro has pressed or released that same key in the meantime. If the key macro includes multiple keys, the ones that were *not* accessed by other macros will still be triggered via timeout.
