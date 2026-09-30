@@ -184,3 +184,20 @@ k.m5 = { type ="keybuffer", "", exclusive=true }
 
 ```
 A non-exclusive Key Buffer macro containing an empty string is always ignored, as it adds nothing.
+# Timeout Behavior
+When the [timeout option](./Macro-Overview#timeout) is set on a key buffer macro, its keys will be removed from the buffer when the timeout triggers.
+```lua
+
+-- key buffer without timeout
+k.m3 = { type="keybuffer", "a" }
+
+-- key buffer with timeout
+k.m4 = { type="keybuffer", "b", timeout = 2000 }
+
+-- Only within 2 seconds of pressing m4 will this button output "bc"
+-- afterwards this key becomes a normal "c" key again.
+-- Timeouts respect buffer order: pressing m3-m4-m3 before m5 will output "abac"
+-- and after 2 seconds the "b" is removed from the buffer, so m5 outputs "aac"
+k.m5 = "c"
+
+```
