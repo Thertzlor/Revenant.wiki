@@ -195,3 +195,12 @@ k.m3 = { type="sequence", "ab", { "cd", type ="sequence", keyDelay=15 }, {60,30}
          actionDelay=40, keyDelay =20 }
 
 ```
+# Timeout Behavior
+When the [timeout option](./Macro-Overview#timeout) is set on a sequence macro, the sequence will be cancelled when the timeout triggers.
+```lua
+
+-- Even though this sequence is set to loop indefinitely, the timeout
+-- of 5000 will cause it to stop after 5 seconds.
+k.m4={ type="sequence", "a",500,"b",500,"c",500, loop= -1, timeout= 5000 }
+
+```
