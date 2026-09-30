@@ -68,3 +68,16 @@ This is generally only useful if the mode in LGS and the mode detected by Revena
 k.m3 = { type="mode", 0, hardwareOnly=true }
 
 ```
+# Timeout Behavior
+When the [timeout option](./Macro-Overview#timeout) is set on a mode macro, the new mode will only be set for the duration of the timeout.  
+However, a mode macro's timeout will be cancelled if another macro modifies the mode in the meantime.
+```lua
+
+-- Changes the mode to "2" for 5 seconds.
+k.m3 = { type="mode", 2, timeout = 5000 }
+
+-- Changes the mode to "2" permanently.
+-- This will also cancel the timeout effect of m3.
+k.m4 = { type="mode", 2 }
+
+```
